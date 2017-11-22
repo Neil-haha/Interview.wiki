@@ -1,10 +1,9 @@
-# 一维DP：
 * [Jump Game](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#jump-game)
 * [Largest SubArray Sum](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#largest-subarray-sum)
 * [Dictionary Word](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#dictionary-word)
 * [Edit Distance](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#edit-distance)
 
-## Jump Game:
+# Jump Game:
 Given an array A of non-negative integers, you are initially positioned at index 0 of the array. A[i] means the maximum jump distance from that position (you can only jump towards the end of the array). Determine if you are able to reach the last index.
 ````
 public boolean canJump(int[] array) {
@@ -27,8 +26,8 @@ public boolean canJump(int[] array) {
 ````
 Time complexity: O(n)<br>
 Space complexity: O(n) (can be optimized to O(1))
-### Follow up:
-#### 1. Start at 0, only right jump, minimum number of jumps to the end. Return -1 if you can't.
+## Follow up:
+### 1. Start at 0, only right jump, minimum number of jumps to the end. Return -1 if you can't.
 ````
 public int minJump(int[] array) {
   // dp[i] represents the minimum number of jumps need from i-th position to the end
@@ -51,7 +50,7 @@ public int minJump(int[] array) {
 ````
 Time complexity: O(n^2)<br>
 Space complexity: O(n)
-#### 2. Start at 0, only right jump, minimum number of jumps to jump out of the array. Return -1 if you can't.
+### 2. Start at 0, only right jump, minimum number of jumps to jump out of the array. Return -1 if you can't.
 ````
 public int minJump(int[] array) {
   // dp[i] represents the minimum number of jumps needed from i-th position to out of the array. 
@@ -74,7 +73,7 @@ public int minJump(int[] array) {
 ````
 Time complexity: O(n^2)<br>
 Space complexity: O(n)
-#### 3. Start at arbitrary index, can left jump or right jump, minimum number of jumps to the right end. Return -1 if cant.
+### 3. Start at arbitrary index, can left jump or right jump, minimum number of jumps to the right end. Return -1 if cant.
 ````
 public int minJump(int[] array, int index) {
   if(index == array.length - 1) {
@@ -109,7 +108,7 @@ public int minJump(int[] array, int index) {
 ````
 Time complexity: O(n)<br>
 Space complexity:O(n)
-## Largest SubArray Sum
+# Largest SubArray Sum
 Given an unsorted integer array, find the subarray that has the greatest sum. Return the sum.
 ````
 public int largestSum(int[] array) {
@@ -129,8 +128,8 @@ public int largestSum(int[] array) {
 ````
 Time complexity: O(n)<br>
 Space complexity:O(1)
-### Follow up:
-#### 1. How to find the start and end indices of the maximum subarray?
+## Follow up:
+### 1. How to find the start and end indices of the maximum subarray?
 ````
 public int[] largestSum(int[] array) {
   // Write your solution here.
@@ -162,7 +161,7 @@ public int[] largestSum(int[] array) {
 ````
 Time complexity: O(n)<br>
 Space complexity: O(1)
-## Dictionary Word
+# Dictionary Word
 Given a word and a dictionary, determine if it can be composed by concatenating words from the given dictionary.
 ````
 public boolean canBreak(String input, String[] dict) {
@@ -193,34 +192,3 @@ public boolean canBreak(String input, String[] dict) {
 ````
 Time complexity: O(n^3), because substring API is also O(n)<br>
 Space complexity: O(n)
-## Edit Distance
-Given two strings of alphanumeric characters, determine the minimum number of Replace, Delete, and Insert operations needed to transform one string into the other.
-````
-public int editDistance(String one, String two) {
-  // dp[i][j] represents the minimum number of operations needed to transform one.substring(0, i) to two.substring(0, j)
-  // dp[i][j] = dp[i - 1][j - 1], one[i] == two[j]
-  //            dp[i - 1][j - 1] + 1 or dp[i][j - 1] + 1 or dp[i - 1][j], one[i] != two[j]
-  //                  replace               insert             delete
-  int[][] dp = new int[one.length() + 1][two.length() + 1];
-  
-  for(int i = 0; i <= one.length(); i++) {
-    for(int j = 0; j <= two.length(); j++) {
-      if(i == 0) {
-        dp[i][j] = j;
-      } else if (j == 0) {
-        dp[i][j] = i;
-      } else {
-        if(one.charAt(i - 1) == two.charAt(j - 1)) {
-          dp[i][j] = dp[i - 1][j - 1];
-        } else {
-          dp[i][j] = Math.min(dp[i - 1][j - 1] + 1, Math.min(dp[i][j - 1] + 1, dp[i - 1][j] + 1));
-        }
-      }
-    }
-  }
-  
-  return dp[one.length()][two.length()];
-}
-````
-Time complexity: O(m * n) <br>
-Space complexity: O(m * n)
