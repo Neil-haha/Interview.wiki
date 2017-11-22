@@ -1,5 +1,6 @@
 # 一维DP：
-
+* Jump Game
+* Largest SubArray Sum
 
 ## Jump Game:
 Given an array A of non-negative integers, you are initially positioned at index 0 of the array. A[i] means the maximum jump distance from that position (you can only jump towards the end of the array). Determine if you are able to reach the last index.
