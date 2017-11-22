@@ -23,7 +23,8 @@ public boolean canJump(int[] array) {
   return true;
 }
 ````
-Time complexity: O(n), Space complexity: O(n) (can be optimized to O(1))
+Time complexity: O(n)<br>
+Space complexity: O(n) (can be optimized to O(1))
 ### Follow up:
 #### 1. Start at 0, only right jump, minimum number of jumps to the end. Return -1 if you can't.
 ````
@@ -46,7 +47,8 @@ public int minJump(int[] array) {
   return dp[0] == Integer.MAX_VALUE ? -1 : dp[0];
 }
 ````
-Time complexity: O(n^2), Space complexity: O(n)
+Time complexity: O(n^2)<br>
+Space complexity: O(n)
 #### 2. Start at 0, only right jump, minimum number of jumps to jump out of the array. Return -1 if you can't.
 ````
 public int minJump(int[] array) {
@@ -68,7 +70,8 @@ public int minJump(int[] array) {
   return dp[0] == Integer.MAX_VALUE ? -1 : dp[0];
 }
 ````
-Time complexity: O(n^2), Space complexity: O(n)
+Time complexity: O(n^2)<br>
+Space complexity: O(n)
 #### 3. Start at arbitrary index, can left jump or right jump, minimum number of jumps to the right end. Return -1 if cant.
 ````
 public int minJump(int[] array, int index) {
@@ -102,7 +105,8 @@ public int minJump(int[] array, int index) {
   return -1;
 }
 ````
-Time complexity: O(n), Space complexity:O(n)
+Time complexity: O(n)<br>
+Space complexity:O(n)
 ## Largest SubArray Sum
 Given an unsorted integer array, find the subarray that has the greatest sum. Return the sum.
 ````
@@ -121,7 +125,8 @@ public int largestSum(int[] array) {
   return max;
 }
 ````
-Time complexity: O(n), Space complexity:O(1)
+Time complexity: O(n)<br>
+Space complexity:O(1)
 ### Follow up:
 #### 1. How to find the start and end indices of the maximum subarray?
 ````
@@ -153,7 +158,8 @@ public int[] largestSum(int[] array) {
   return new int[]{sol_start, sol_end};
 }
 ````
-Time complexity: O(n), Space complexity: O(1)
+Time complexity: O(n)<br>
+Space complexity: O(1)
 ## Dictionary Word
 Given a word and a dictionary, determine if it can be composed by concatenating words from the given dictionary.
 ````
@@ -183,5 +189,5 @@ public boolean canBreak(String input, String[] dict) {
   return dp[input.length()];
 }
 ````
-Time complexity: O(n^3), because substring API is also O(n) 
+Time complexity: O(n^3), because substring API is also O(n)<br>
 Space complexity: O(n)
