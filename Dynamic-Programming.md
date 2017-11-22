@@ -26,7 +26,6 @@ public boolean canJump(int[] array) {
 Time complexity: O(n), Space complexity: O(n) (can be optimized to O(1))
 ### Follow up:
 #### 1. Start at 0, only right jump, minimum number of jumps to the end. Return -1 if you can't.
-Time complexity: O(n^2), Space complexity: O(n)
 ````
 public int minJump(int[] array) {
   // dp[i] represents the minimum number of jumps need from i-th position to the end
@@ -47,8 +46,8 @@ public int minJump(int[] array) {
   return dp[0] == Integer.MAX_VALUE ? -1 : dp[0];
 }
 ````
-#### 2. Start at 0, only right jump, minimum number of jumps to jump out of the array. Return -1 if you can't.
 Time complexity: O(n^2), Space complexity: O(n)
+#### 2. Start at 0, only right jump, minimum number of jumps to jump out of the array. Return -1 if you can't.
 ````
 public int minJump(int[] array) {
   // dp[i] represents the minimum number of jumps needed from i-th position to out of the array. 
@@ -69,8 +68,8 @@ public int minJump(int[] array) {
   return dp[0] == Integer.MAX_VALUE ? -1 : dp[0];
 }
 ````
+Time complexity: O(n^2), Space complexity: O(n)
 #### 3. Start at arbitrary index, can left jump or right jump, minimum number of jumps to the right end. Return -1 if cant.
-Time complexity: O(n), Space complexity:O(n)
 ````
 public int minJump(int[] array, int index) {
   if(index == array.length - 1) {
@@ -103,4 +102,24 @@ public int minJump(int[] array, int index) {
   return -1;
 }
 ````
+Time complexity: O(n), Space complexity:O(n)
 ## Largest SubArray Sum
+Given an unsorted integer array, find the subarray that has the greatest sum. Return the sum.
+````
+public int largestSum(int[] array) {
+  // Write your solution here.
+  // dp[i] represents the maximum sum from 0-th to i-th(including i-th).
+  
+  int dp = array[0];
+  int max = array[0];
+  
+  for(int i = 1; i < array.length; i++) {
+    dp = array[i] + Math.max(dp, 0);
+    max = Math.max(max, dp);
+  }
+  
+  return max;
+}
+````
+Time complexity: O(n), Space complexity:O(1)
+### Follow up:
