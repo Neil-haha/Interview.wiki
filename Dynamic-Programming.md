@@ -1,7 +1,7 @@
 # 一维DP：
 * [Jump Game](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#jump-game)
 * [Largest SubArray Sum](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#largest-subarray-sum)
-
+* [Dictionary Word](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#dictionary-word)
 ## Jump Game:
 Given an array A of non-negative integers, you are initially positioned at index 0 of the array. A[i] means the maximum jump distance from that position (you can only jump towards the end of the array). Determine if you are able to reach the last index.
 ````
@@ -154,3 +154,34 @@ public int[] largestSum(int[] array) {
 }
 ````
 Time complexity: O(n), Space complexity: O(1)
+## Dictionary Word
+Given a word and a dictionary, determine if it can be composed by concatenating words from the given dictionary.
+````
+public boolean canBreak(String input, String[] dict) {
+  // dp[i] represents whether input.substring(0, i) can be composed by dictionary words
+  Set<String> set = new HashSet<>();
+  for(String s : dict) {
+    set.add(s);
+  }
+  
+  if(set.contains(input)) {
+    return true;
+  }
+  
+  boolean[] dp = new boolean[input.length() + 1];
+  dp[0] = true;
+  
+  for(int i = 1; i <= input.length(); i++) {
+    for(int k = 0; k <= i - 1; k++) {
+      if(dp[k] && set.contains(input.substring(k, i))) {
+        dp[i] = true;
+        break;
+      }
+    }
+  }
+  
+  return dp[input.length()];
+}
+````
+Time complexity: O(n^3), because substring API is also O(n) 
+Space complexity: O(n)
