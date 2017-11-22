@@ -123,8 +123,9 @@ public int largestSum(int[] array) {
 ````
 Time complexity: O(n), Space complexity:O(1)
 ### Follow up:
+#### 1. How to find the start and end indices of the maximum subarray?
 ````
-public int largestSum(int[] array) {
+public int[] largestSum(int[] array) {
   // Write your solution here.
   // dp[i] represents the maximum sum from 0-th to i-th(including i-th).
   
@@ -149,7 +150,7 @@ public int largestSum(int[] array) {
     }
   }
   
-  return max;
+  return new int[]{sol_start, sol_end};
 }
 ````
 Time complexity: O(n), Space complexity: O(1)
