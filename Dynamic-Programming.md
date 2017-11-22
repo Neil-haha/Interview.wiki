@@ -1,5 +1,5 @@
 # 一维DP：
-* Jump Game
+* [Jump Game](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#jump-game)
 * Largest SubArray Sum
 
 ## Jump Game:
