@@ -123,3 +123,33 @@ public int largestSum(int[] array) {
 ````
 Time complexity: O(n), Space complexity:O(1)
 ### Follow up:
+````
+public int largestSum(int[] array) {
+  // Write your solution here.
+  // dp[i] represents the maximum sum from 0-th to i-th(including i-th).
+  
+  int dp = array[0];
+  int max = array[0];
+  int start = 0, end = 0;
+  int sol_start = 0, sol_end = 0;
+  
+  for(int i = 1; i < array.length; i++) {
+    if(dp >= 0) {
+      dp += array[i];
+    } else {
+      dp = array[i];
+      start = i;
+      end = i;
+    }
+    
+    if(max < dp) {
+      max = dp;
+      sol_start = start;
+      sol_end = i;
+    }
+  }
+  
+  return max;
+}
+````
+Time complexity: O(n), Space complexity: O(1)
