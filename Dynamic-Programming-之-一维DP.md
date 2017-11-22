@@ -1,8 +1,8 @@
-* [Jump Game](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#jump-game)
-* [Largest SubArray Sum](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#largest-subarray-sum)
-* [Dictionary Word](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming#dictionary-word)
+* [Jump Game](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming-之-一维DP#jump-game)
+* [Largest SubArray Sum](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming-之-一维DP#largest-subarray-sum)
+* [Dictionary Word](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming-之-一维DP#dictionary-word)
 
-# Jump Game:
+## Jump Game:
 Given an array A of non-negative integers, you are initially positioned at index 0 of the array. A[i] means the maximum jump distance from that position (you can only jump towards the end of the array). Determine if you are able to reach the last index.
 ````
 public boolean canJump(int[] array) {
@@ -25,8 +25,8 @@ public boolean canJump(int[] array) {
 ````
 Time complexity: O(n)<br>
 Space complexity: O(n) (can be optimized to O(1))
-## Follow up:
-### 1. Start at 0, only right jump, minimum number of jumps to the end. Return -1 if you can't.
+### Follow up:
+#### 1. Start at 0, only right jump, minimum number of jumps to the end. Return -1 if you can't.
 ````
 public int minJump(int[] array) {
   // dp[i] represents the minimum number of jumps need from i-th position to the end
@@ -49,7 +49,7 @@ public int minJump(int[] array) {
 ````
 Time complexity: O(n^2)<br>
 Space complexity: O(n)
-### 2. Start at 0, only right jump, minimum number of jumps to jump out of the array. Return -1 if you can't.
+#### 2. Start at 0, only right jump, minimum number of jumps to jump out of the array. Return -1 if you can't.
 ````
 public int minJump(int[] array) {
   // dp[i] represents the minimum number of jumps needed from i-th position to out of the array. 
@@ -72,7 +72,7 @@ public int minJump(int[] array) {
 ````
 Time complexity: O(n^2)<br>
 Space complexity: O(n)
-### 3. Start at arbitrary index, can left jump or right jump, minimum number of jumps to the right end. Return -1 if cant.
+#### 3. Start at arbitrary index, can left jump or right jump, minimum number of jumps to the right end. Return -1 if cant.
 ````
 public int minJump(int[] array, int index) {
   if(index == array.length - 1) {
@@ -107,7 +107,7 @@ public int minJump(int[] array, int index) {
 ````
 Time complexity: O(n)<br>
 Space complexity:O(n)
-# Largest SubArray Sum
+## Largest SubArray Sum
 Given an unsorted integer array, find the subarray that has the greatest sum. Return the sum.
 ````
 public int largestSum(int[] array) {
@@ -127,8 +127,8 @@ public int largestSum(int[] array) {
 ````
 Time complexity: O(n)<br>
 Space complexity:O(1)
-## Follow up:
-### 1. How to find the start and end indices of the maximum subarray?
+### Follow up:
+#### 1. How to find the start and end indices of the maximum subarray?
 ````
 public int[] largestSum(int[] array) {
   // Write your solution here.
@@ -160,7 +160,7 @@ public int[] largestSum(int[] array) {
 ````
 Time complexity: O(n)<br>
 Space complexity: O(1)
-# Dictionary Word
+## Dictionary Word
 Given a word and a dictionary, determine if it can be composed by concatenating words from the given dictionary.
 ````
 public boolean canBreak(String input, String[] dict) {
