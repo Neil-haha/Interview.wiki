@@ -107,6 +107,86 @@ public int minJump(int[] array, int index) {
 ````
 Time complexity: O(n)<br>
 Space complexity:O(n)
+## Longest Consecutive 1s
+Given an array containing only 0s and 1s, find the length of the longest subarray of consecutive 1s.
+````
+public int longest(int[] array) {
+  if(array.length == 0) {
+    return 0;
+  }
+  
+  int dp = array[0];
+  int max = array[0];
+  
+  for(int i = 1; i < array.length; i++) {
+    dp = (array[i] == 1 ? dp + 1 : 0);
+    max = Math.max(dp, max);
+  }
+  
+  return max;
+}
+````
+Time complexity: O(n) <br>
+Space complexity: O(1)
+### Follow up:
+#### 1. Given a matrix that contains only 1s and 0s, find the largest cross which contains only 1s, with the same arm lengths and the four arms joining at the central point. Return the arm length of the largest cross.
+* Four way consecutive 1s
+````
+public int largest(int[][] matrix) {
+  int n = matrix.length;
+  if(n == 0) {
+    return 0;
+  }
+  int m = matrix[0].length;
+  if(m == 0) {
+    return 0;
+  }
+  
+  int[][] leftToright = new int[n][m];
+  int[][] rightToleft = new int[n][m];
+  int[][] topTobottom = new int[n][m];
+  int[][] bottomTotop = new int[n][m];
+  int max = 0;
+  
+  for(int i = 0; i < n; i++) {
+    for(int j = 0; j < m; j++) {
+      if(j == 0) {
+        leftToright[i][j] = matrix[i][j];
+      } else {
+        leftToright[i][j] = (matrix[i][j] == 1 ? leftToright[i][j - 1] + 1 : 0); 
+      }
+      if(i == 0) {
+        topTobottom[i][j] = matrix[i][j];
+      } else {
+        topTobottom[i][j] = (matrix[i][j] == 1 ? topTobottom[i - 1][j] + 1 : 0);
+      }
+    }
+  }
+  
+  for(int i = n - 1; i >= 0; i--) {
+    for(int j = m - 1; j >= 0; j--) {
+      if(j == m - 1) {
+        rightToleft[i][j] = matrix[i][j];
+      } else {
+        rightToleft[i][j] = (matrix[i][j] == 1 ? rightToleft[i][j + 1] + 1 : 0); 
+      }
+      if(i == n - 1) {
+        bottomTotop[i][j] = matrix[i][j];
+      } else {
+        bottomTotop[i][j] = (matrix[i][j] == 1 ? bottomTotop[i + 1][j] + 1 : 0);
+      }
+      
+      int tmp1 = Math.min(leftToright[i][j], rightToleft[i][j]);
+      int tmp2 = Math.min(topTobottom[i][j], bottomTotop[i][j]);
+      max = Math.max(max, Math.min(tmp1, tmp2));
+    }
+  }
+  
+  return max;
+}
+````
+
+
 ## Largest SubArray Sum
 Given an unsorted integer array, find the subarray that has the greatest sum. Return the sum.
 ````
