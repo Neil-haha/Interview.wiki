@@ -1,4 +1,4 @@
-* [Edit Distance](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming-%E4%B9%8B-%E4%BA%8C%E7%BB%B4DPedit-distance)
+* [Edit Distance](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming-%E4%B9%8B-%E4%BA%8C%E7%BB%B4DP#edit-distance)
 
 # Edit Distance
 Given two strings of alphanumeric characters, determine the minimum number of Replace, Delete, and Insert operations needed to transform one string into the other.
