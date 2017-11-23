@@ -1,7 +1,8 @@
 * [Jump Game](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming-之-一维DP#jump-game)
+* [Longest Consecutive 1s](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming-之-一维DP#longest-consecutive-1s)
 * [Largest SubArray Sum](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming-之-一维DP#largest-subarray-sum)
 * [Dictionary Word](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming-之-一维DP#dictionary-word)
-* [Longest Consecutive 1s](https://github.com/Neil-haha/Interview/wiki/Dynamic-Programming-之-一维DP#longest-consecutive-1s)
+
 ## Jump Game:
 Given an array A of non-negative integers, you are initially positioned at index 0 of the array. A[i] means the maximum jump distance from that position (you can only jump towards the end of the array). Determine if you are able to reach the last index.
 ````
